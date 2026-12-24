@@ -1,6 +1,6 @@
 {
   "name": "epic-css",
-  "version": "0.14.6",
+  "version": "0.14.7",
   "description": "CSS library with prebuild utilities",
   "main": "src/index.scss",
   "scripts": {

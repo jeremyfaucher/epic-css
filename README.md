@@ -29,6 +29,57 @@ auto-fit definitions remain as Sass comments for reference and emit no CSS.
 non-shrinking full-width tracks; `flex-basis-300` remains defined and documented,
 with no current first-party template usages.
 
+## Mobile navigation (planned for 0.14.7)
+
+Add these settings to your project's `_custom.scss` before importing the
+Epic CSS entry point, then rebuild Sass.
+
+```scss
+$enable-mobile-nav: true;
+$mobile-nav-breakpoint: 900px;
+```
+
+The component is off by default. When enabled, the default breakpoint is
+900px. At that width and below, the Menu button opens a dropdown. At wider
+widths, the links appear inline. Copy
+`node_modules/epic-css/src/components/mobile-nav.js` into your public assets
+and load it with `defer`. The links stay visible without JavaScript.
+
+```html
+<nav class="mobile-nav flex flex-wrap items-center gap-16" aria-label="Primary">
+  <button type="button" class="mobile-nav-toggle" aria-expanded="false"
+    aria-controls="primary-menu-links" hidden>Menu</button>
+  <ul id="primary-menu-links" class="mobile-nav-links flex flex-wrap gap-16 m-0 p-0 list-none">
+    <li><a href="/" aria-current="page">Home</a></li>
+    <li><a href="/about/">About</a></li>
+  </ul>
+</nav>
+<script src="/assets/js/mobile-nav.js" defer></script>
+```
+
+Give each menu a unique list ID and match it in the button's
+`aria-controls`. Escape closes the menu and returns focus to its button.
+See the [Links and buttons example](https://epiccss.com/ui/buttons/#mobile-navigation).
+
+## Optional Forms
+
+Set `$enable-forms: true` before importing `epic-css/src/index`. The default
+bundle excludes Forms. In a selective Sass build, load `variables` and your
+palette before importing `epic-css/src/components/forms` with the same flag.
+
+Use `form-control` for text-like inputs, textareas, and selects, `form-choice`
+for checkboxes and radios, and `form-fieldset` for choice groups. Add matching
+labels and use the spacing, grid, and button utilities for layout. Native
+validation uses HTML constraints and the browser's interaction states. For
+application feedback, set `aria-invalid="true"` on an invalid field, link to
+its error with `aria-describedby`, and use `data-state="valid"` for a
+confirmed success. Use `form-message` with `data-state="valid"` or
+`data-state="invalid"` for visible feedback. Optional `--clr-success` and
+`--clr-error` CSS properties override the primary and secondary fallbacks.
+
+Keep component classes literal in Epic Light's scanned source. See the
+[Forms UI library](https://epiccss.com/ui/forms/) for copyable examples.
+
 ## Choose a named palette
 
 In the maintained site or Eleventy starter, open `src/my-epic-css/_custom.scss` and change one setting:

@@ -39,6 +39,7 @@
   },
   "files": [
     "src/**/*.scss",
+    "src/components/mobile-nav.js",
     "src/epic-build.js",
     "src/epic-light.js",
     "test/palette.cjs",

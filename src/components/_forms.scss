@@ -1,0 +1,92 @@
+$enable-forms: false !default;
+
+@if $enable-forms {
+  $text: var(--clr-body, #{$clr-body});
+  $surface: var(--clr-body-bg, #{$clr-body-bg});
+  $primary: var(--clr-primary, #{$clr-primary});
+  $secondary: var(--clr-secondary, #{$clr-secondary});
+  $subtle-surface: var(--clr-secondary-bg, #{$clr-secondary-bg});
+  // The core palette has eight roles. Consumers may supply these two CSS tokens.
+  $success: var(--clr-success, #{$primary});
+  $error: var(--clr-error, #{$secondary});
+
+  .form-control {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: $base-border-thickness var(--form-state-border, solid) var(--form-state-color, #{$secondary});
+    border-radius: 4px;
+    font: inherit;
+    color: $text;
+    background-color: $surface;
+  }
+
+  textarea.form-control {
+    display: block;
+    resize: vertical;
+  }
+
+  .form-control:where(:not(:disabled, [readonly])):where(:hover, :focus) {
+    border-color: var(--form-state-color, #{$primary});
+  }
+
+  .form-control:where(:disabled, [readonly]) {
+    background-color: $subtle-surface;
+    opacity: 1;
+  }
+
+  .form-choice {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    accent-color: var(--form-state-color, #{$primary});
+    box-shadow: 0 0 0 1px var(--form-state-color, transparent);
+  }
+
+  :is(.form-control, .form-choice):where(:disabled) {
+    cursor: not-allowed;
+  }
+
+  :is(.form-control, .form-choice):focus-visible {
+    outline: 2px solid $primary;
+    outline-offset: 3px;
+  }
+
+  .form-fieldset {
+    min-inline-size: 0;
+    border: $base-border-thickness solid $secondary;
+    border-radius: 4px;
+  }
+
+  // Keep the optional native selectors separate so older browsers can still use
+  // the application states. Empty optional fields need no success styling.
+  :is(.form-control, .form-choice):where(:required:user-valid) {
+    --form-state-color: #{$success};
+  }
+
+  :is(.form-control, .form-choice):where(:user-invalid) {
+    --form-state-color: #{$error};
+    --form-state-border: dashed;
+  }
+
+  :is(.form-control, .form-choice):where([data-state="valid"]) {
+    --form-state-color: #{$success};
+    --form-state-border: solid;
+  }
+
+  .form-message:where([data-state="valid"]) {
+    color: $success;
+  }
+
+  :is(.form-control, .form-choice):where([aria-invalid="true"], [data-state="invalid"]) {
+    --form-state-color: #{$error};
+    --form-state-border: dashed;
+  }
+
+  .form-message:where([data-state="invalid"]) {
+    color: $error;
+  }
+}

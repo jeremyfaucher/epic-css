@@ -6,7 +6,12 @@ This file is the source of truth for release notes. The Epic CSS site keeps an i
 
 Dates are UTC: npm publication dates through 0.14.0, then GitHub release publication dates, which trigger the npm publish workflow. Entries before 0.14.1 were reconstructed in November 2026 from this repository's commits and the npm version list. Where npm versions have no matching commit, the entry says so rather than guessing. Version 0.8.0 was never published.
 
-## [Unreleased]
+## [Unreleased] - 0.14.7
+
+### Added
+
+- Optional Forms styles for native inputs, textareas, selects, checkbox and radio groups, fieldsets, and validation feedback. Set `$enable-forms: true` before importing Epic CSS. Forms uses the active palette and supports interaction-gated native validation and application-controlled feedback. The [Forms UI library](https://epiccss.com/ui/forms/) includes copyable controls and complete forms.
+- Optional mobile navigation component based on the Hina Solutions menu. Set `$enable-mobile-nav: true` before importing Epic CSS and use `$mobile-nav-breakpoint` to customize the 900px default. The packaged `src/components/mobile-nav.js` controls the dropdown, updates `aria-expanded`, and restores focus on Escape. Links remain available without JavaScript. The [Links and buttons demo](https://epiccss.com/ui/buttons/#mobile-navigation) includes copyable HTML and JavaScript.
 
 ## [0.14.6] - 2026-11-19
 

@@ -218,7 +218,7 @@ Never publish a mixed working directory. Version 0.14.1, the color override fix,
 
 The theme has its own version and change notes; do not apply the library's planned version to it.
 
-### Migrating from 0.14.7 to 1.0.0
+### Migrating from 0.14.7 to 1.0.1
 
 The Sass entry point, utility names, optional Forms and mobile navigation flags,
 and Epic Light configuration keys are unchanged. Keep palette overrides ahead

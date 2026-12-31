@@ -8,11 +8,14 @@ Dates are UTC: npm publication dates through 0.14.0, then GitHub release publica
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-31
+## [1.0.1] - 2026-12-31
 
-This is the first stable release. The planned 0.15.0 was not released;
-its reviewed fixes are included here. No new utility names or Sass entry points
-are required to migrate from 0.14.7.
+This is the first stable npm release. npm rejected the
+[1.0.0 release](https://github.com/jeremyfaucher/epic-css/releases/tag/v1.0.0)
+because the version cannot be reused, and it is not installable from the
+public registry. This release carries the same library changes. The planned
+0.15.0 was not released. No new utility names or Sass entry points are required
+to migrate from 0.14.7.
 
 When upgrading, rebuild the full stylesheet before running Epic Light. Review
 cascade-sensitive and responsive pages: filtered CSS now follows the full
@@ -298,8 +301,8 @@ First version with source in this repository.
 
 First npm publication. The repository has no source or notes for this version.
 
-[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/jeremyfaucher/epic-css/releases/tag/v1.0.0
+[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/jeremyfaucher/epic-css/releases/tag/v1.0.1
 [0.14.7]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.7
 [0.14.6]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.6
 [0.14.6-cdn]: https://cdn.epiccss.com/0.14.6.css

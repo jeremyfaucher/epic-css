@@ -1,3 +1,16 @@
+@use "sass:color";
+@use "sass:math";
+@use "sass:meta";
+
+@function -epic-luminance($value) {
+  $linear: ();
+  @each $channel in color.red($value), color.green($value), color.blue($value) {
+    $srgb: math.div($channel, 255);
+    $linear: append($linear, if($srgb <= 0.04045, math.div($srgb, 12.92), math.pow(math.div($srgb + 0.055, 1.055), 2.4)));
+  }
+  @return nth($linear, 1) * 0.2126 + nth($linear, 2) * 0.7152 + nth($linear, 3) * 0.0722;
+}
+
 // Semantic roles are emitted here so selective base imports retain Sass fallbacks.
 $color-defaults: (
   body: $clr-body, body-bg: $clr-body-bg,
@@ -8,6 +21,19 @@ $color-defaults: (
 $button-primary-bg: $clr-primary;
 @if length($color-modes) > 0 {
   $button-primary-bg: map-get(map-get($color-modes, light), primary);
+}
+// Darken the button fill only when an opaque Sass palette needs it. Hover and
+// pressed states darken this same fill further. Runtime tokens remain overridable.
+@if meta.type-of($button-primary-bg) == color and meta.type-of($clr-white) == color {
+  @if color.alpha($button-primary-bg) == 1 and color.alpha($clr-white) == 1 {
+    $fill-limit: math.div(-epic-luminance($clr-white) + 0.05, 4.5) - 0.05;
+    $accent: $button-primary-bg;
+    $shade: 0%;
+    @while $fill-limit >= 0 and -epic-luminance($button-primary-bg) > $fill-limit and $shade < 100% {
+      $shade: $shade + 5%;
+      $button-primary-bg: color.mix(black, $accent, $shade);
+    }
+  }
 }
 :root {
   --btn-primary-bg: #{$button-primary-bg};

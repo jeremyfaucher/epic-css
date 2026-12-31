@@ -22,10 +22,12 @@ if (!fs.existsSync(sassFilePath)) {
 exec(`sass --style expanded --source-map --embed-sources --no-error-css --quiet ${epicThemeDir}/index.scss:${sassFilePath}`, (error, stdout, stderr) => {
   if (error) {
     console.error(`Error: ${error.message}`);
+    process.exitCode = 1;
     return;
   }
   if (stderr) {
     console.error(`stderr: ${stderr}`);
+    process.exitCode = 1;
     return;
   }
   
@@ -43,6 +45,7 @@ exec(`sass --style expanded --source-map --embed-sources --no-error-css --quiet 
   fs.copyFile(sassFilePath, targetStylePath, (err) => {
     if (err) {
       console.error(`File copy failed: ${err.message}`);
+      process.exitCode = 1;
     } else {
       console.log(`CSS file copied successfully to ${targetStylePath}`);
     }

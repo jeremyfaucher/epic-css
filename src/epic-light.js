@@ -40,7 +40,7 @@ function extractUtilityClasses(rootDir, filePatterns) {
           const content = fs.readFileSync(filePath, 'utf8');
           const $ = cheerio.load(content);
           $('[class]').each((index, element) => {
-            const classes = $(element).attr('class').split(' ');
+            const classes = $(element).attr('class').split(/[\t\n\f\r ]+/);
             classes.forEach(className => {
               if (className.match(/^([a-z]+-)*[a-z0-9]+$/)) {
                 utilityClasses.add(className);
@@ -78,33 +78,30 @@ utilityClasses.forEach(className => {
 
 // Parse the CSS using postcss
 const root = postcss.parse(prebuiltStyles);
-const filteredStyles = [];
+const isUsed = rule => usedClasses.some(className => rule.selector.includes(className));
 
-// First, process rules outside media queries
-root.walkRules(rule => {
-  if (!rule.parent || rule.parent.type !== 'atrule' || rule.parent.name !== 'media') {
-    if (usedClasses.some(className => rule.selector.includes(className))) {
-      filteredStyles.push(rule.toString());
-    }
-  }
-});
-
-// Then, process media query blocks
-const addedMediaQueries = new Set();
-root.walkAtRules('media', atRule => {
-  let mediaBlock = atRule.toString();
-  atRule.walkRules(rule => {
-    if (usedClasses.some(className => rule.selector.includes(className))) {
-      if (!addedMediaQueries.has(mediaBlock)) {
-        filteredStyles.push(atRule.toString());
-        addedMediaQueries.add(mediaBlock);
-      }
+function hasRelevantContent(block) {
+  let keep = false;
+  block.walk(node => {
+    // Nested resources and groups can affect the cascade without a matching selector.
+    if ((node.type === 'rule' && isUsed(node)) || (node.type === 'atrule' && node.name.toLowerCase() !== 'media')) {
+      keep = true;
+      return false;
     }
   });
-});
+  return keep;
+}
 
-// Join the filtered styles and write them to the style.css file
-const newStylesContent = filteredStyles.join('\n');
+// Prune the original tree in place. Keep matching media blocks intact and preserve
+// other at-rules conservatively, including layer order, font faces and keyframes.
+root.each(node => {
+  if ((node.type === 'rule' && !isUsed(node) && !hasRelevantContent(node)) ||
+      (node.type === 'atrule' && node.name.toLowerCase() === 'media' && !hasRelevantContent(node)) ||
+      (node.type === 'comment' && /^#\s*sourceMappingURL=/.test(node.text))) {
+    node.remove();
+  }
+});
+const newStylesContent = root.toString();
 
 // Write the new styles content to the file
 fs.writeFileSync(projectStylePath, newStylesContent, 'utf8');

@@ -6,7 +6,28 @@ This file is the source of truth for release notes. The Epic CSS site keeps an i
 
 Dates are UTC: npm publication dates through 0.14.0, then GitHub release publication dates, which trigger the npm publish workflow. Entries before 0.14.1 were reconstructed in November 2026 from this repository's commits and the npm version list. Where npm versions have no matching commit, the entry says so rather than guessing. Version 0.8.0 was never published.
 
-## [Unreleased] - 0.14.7
+## [Unreleased]
+
+## [1.0.0] - 2026-12-31
+
+This is the first stable release. The planned 0.15.0 was not released;
+its reviewed fixes are included here. No new utility names or Sass entry points
+are required to migrate from 0.14.7.
+
+When upgrading, rebuild the full stylesheet before running Epic Light. Review
+cascade-sensitive and responsive pages: filtered CSS now follows the full
+stylesheet's order. From earlier 0.14.x versions, check the 0.14.5 and 0.14.6
+migration notes below for retired grid, width, and responsive row names.
+
+### Fixed
+
+- Increase primary button label contrast in the default palette while retaining the primary accent for links and focus outlines.
+- Epic Light recognizes class names separated by HTML whitespace, including line breaks and tabs.
+- Epic Light keeps retained CSS in source order and preserves at-rule groups, including responsive blocks and cascade layers.
+- The packaged Epic Build command exits nonzero when Sass compilation or the CSS copy fails, so CI can stop on a failed build.
+- Include the complete ISC copyright and permission notice in the npm package.
+
+## [0.14.7] - 2026-12-24
 
 ### Added
 
@@ -277,7 +298,9 @@ First version with source in this repository.
 
 First npm publication. The repository has no source or notes for this version.
 
-[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v0.14.6...HEAD
+[Unreleased]: https://github.com/jeremyfaucher/epic-css/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jeremyfaucher/epic-css/releases/tag/v1.0.0
+[0.14.7]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.7
 [0.14.6]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.6
 [0.14.6-cdn]: https://cdn.epiccss.com/0.14.6.css
 [0.14.5]: https://github.com/jeremyfaucher/epic-css/releases/tag/v0.14.5
